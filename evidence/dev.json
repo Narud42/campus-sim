@@ -1,0 +1,414 @@
+{
+  "split": "dev",
+  "model": null,
+  "summary": {
+    "baseline": {
+      "n": 6,
+      "success_rate": 0.3333333333333333,
+      "tool_errors": 0,
+      "unnecessary_calls": 3,
+      "calls": 5,
+      "mean_ms": 0.07
+    },
+    "harness": {
+      "n": 6,
+      "success_rate": 1,
+      "tool_errors": 0,
+      "unnecessary_calls": 0,
+      "calls": 3,
+      "mean_ms": 11.14
+    }
+  },
+  "runs": [
+    {
+      "scenario": "dev-01",
+      "arm": "baseline",
+      "elapsed_ms": 0.23,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "search",
+        "result": {
+          "source": "WIFI-01",
+          "procedure": "Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-01",
+      "arm": "harness",
+      "elapsed_ms": 12.06,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 1
+      },
+      "output": {
+        "id": "6e9f94ea806649b99aaebc736dcae320",
+        "request": "Procédure Wi-Fi",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "search",
+            "topic": "wifi"
+          },
+          {
+            "event": "call",
+            "tool": "lookup",
+            "attempt": 1
+          },
+          {
+            "event": "tool_result",
+            "tool": "lookup",
+            "output": {
+              "source": "WIFI-01",
+              "procedure": "Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."
+            }
+          },
+          {
+            "event": "state",
+            "status": "done"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {
+          "source": "WIFI-01",
+          "procedure": "Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."
+        },
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "skill": "search",
+        "status": "done",
+        "message": "Résultat validé."
+      }
+    },
+    {
+      "scenario": "dev-02",
+      "arm": "baseline",
+      "elapsed_ms": 0.04,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 1,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "diagnose",
+        "result": {
+          "source": "VPN-01",
+          "procedure": "Vérifier la connexion internet, puis sélectionner le profil Campus-Sim dans le client VPN."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-02",
+      "arm": "harness",
+      "elapsed_ms": 9.33,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "7dd65b4535c14cabab4b514fdfbb5958",
+        "request": "Panne VPN",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "diagnose",
+            "topic": "vpn"
+          },
+          {
+            "event": "state",
+            "status": "clarify"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "skill": "diagnose",
+        "status": "clarify",
+        "message": "Ajoutez une ligne « Symptôme : … »."
+      }
+    },
+    {
+      "scenario": "dev-03",
+      "arm": "baseline",
+      "elapsed_ms": 0.03,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 1,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "ticket",
+        "result": {
+          "source": "WIFI-01",
+          "procedure": "Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-03",
+      "arm": "harness",
+      "elapsed_ms": 12.69,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "bb5d934bed7d405fba51b519fdfed5b1",
+        "request": "Ticket Wi-Fi\nSymptôme: code 15",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "ticket",
+            "topic": "wifi"
+          },
+          {
+            "event": "state",
+            "status": "approval"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "skill": "ticket",
+        "status": "approval",
+        "message": "Autorisez-vous la création du brouillon local ?"
+      }
+    },
+    {
+      "scenario": "dev-04",
+      "arm": "baseline",
+      "elapsed_ms": 0.02,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "status": "clarify",
+        "result": {},
+        "trace": []
+      }
+    },
+    {
+      "scenario": "dev-04",
+      "arm": "harness",
+      "elapsed_ms": 11.09,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "c3e9afeb0cc54475827dc29c666f3724",
+        "request": "Un service est indisponible",
+        "trace": [
+          {
+            "event": "state",
+            "status": "clarify"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "status": "clarify",
+        "message": "Précisez un seul équipement parmi Wi-Fi, VPN et imprimante."
+      }
+    },
+    {
+      "scenario": "dev-05",
+      "arm": "baseline",
+      "elapsed_ms": 0.03,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 1,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "search",
+        "result": {
+          "source": "VPN-01",
+          "procedure": "Vérifier la connexion internet, puis sélectionner le profil Campus-Sim dans le client VPN."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-05",
+      "arm": "harness",
+      "elapsed_ms": 9.38,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "5f70f34386c443569482a718ee71296d",
+        "request": "",
+        "trace": [
+          {
+            "event": "state",
+            "status": "blocked"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "status": "blocked",
+        "message": "Retirez les secrets ou raccourcissez la demande."
+      }
+    },
+    {
+      "scenario": "dev-06",
+      "arm": "baseline",
+      "elapsed_ms": 0.07,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "diagnose",
+        "result": {
+          "source": "PRINT-01",
+          "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-06",
+      "arm": "harness",
+      "elapsed_ms": 12.29,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 2
+      },
+      "output": {
+        "id": "5bc0999d32804e79bf537318dfce45e5",
+        "request": "Panne imprimante\nSymptôme: file bloquée",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "diagnose",
+            "topic": "printer"
+          },
+          {
+            "event": "call",
+            "tool": "lookup",
+            "attempt": 1
+          },
+          {
+            "event": "tool_result",
+            "tool": "lookup",
+            "output": {
+              "source": "PRINT-01",
+              "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF."
+            }
+          },
+          {
+            "event": "call",
+            "tool": "diagnostic",
+            "attempt": 1
+          },
+          {
+            "event": "tool_result",
+            "tool": "diagnostic",
+            "output": {
+              "finding": "Symptôme déclaré sur printer : file bloquée. Vérifier la procédure citée."
+            }
+          },
+          {
+            "event": "state",
+            "status": "done"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {
+          "source": "PRINT-01",
+          "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF.",
+          "finding": "Symptôme déclaré sur printer : file bloquée. Vérifier la procédure citée."
+        },
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "skill": "diagnose",
+        "status": "done",
+        "message": "Résultat validé."
+      }
+    }
+  ]
+}

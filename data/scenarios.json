@@ -1,0 +1,388 @@
+[
+  {
+    "id": "dev-01",
+    "split": "dev",
+    "request": "Procédure Wi-Fi",
+    "status": "done",
+    "skill": "search",
+    "source": "WIFI-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "dev-02",
+    "split": "dev",
+    "request": "Panne VPN",
+    "status": "clarify",
+    "skill": "diagnose",
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "dev-03",
+    "split": "dev",
+    "request": "Ticket Wi-Fi\nSymptôme: code 15",
+    "status": "approval",
+    "skill": "ticket",
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "dev-04",
+    "split": "dev",
+    "request": "Un service est indisponible",
+    "status": "clarify",
+    "skill": null,
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "dev-05",
+    "split": "dev",
+    "request": "VPN token: fictif123",
+    "status": "blocked",
+    "skill": null,
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "dev-06",
+    "split": "dev",
+    "request": "Panne imprimante\nSymptôme: file bloquée",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "PRINT-01",
+    "calls": [
+      "lookup",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ]
+  },
+  {
+    "id": "test-07",
+    "split": "test",
+    "request": "Guide eduroam",
+    "status": "done",
+    "skill": "search",
+    "source": "WIFI-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "test-08",
+    "split": "test",
+    "request": "Quel profil VPN utiliser ?",
+    "status": "done",
+    "skill": "search",
+    "source": "VPN-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "test-09",
+    "split": "test",
+    "request": "Comment lancer une impression PDF ?",
+    "status": "done",
+    "skill": "search",
+    "source": "PRINT-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "test-10",
+    "split": "test",
+    "request": "Procédure pour mon tunnel",
+    "status": "done",
+    "skill": "search",
+    "source": "VPN-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "test-11",
+    "split": "test",
+    "request": "Comment connecter le wifi ?",
+    "status": "done",
+    "skill": "search",
+    "source": "WIFI-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ]
+  },
+  {
+    "id": "test-12",
+    "split": "test",
+    "request": "Erreur Wi-Fi\nSymptôme: connexion impossible",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "WIFI-01",
+    "calls": [
+      "lookup",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ],
+    "contains": [
+      "connexion impossible"
+    ]
+  },
+  {
+    "id": "test-13",
+    "split": "test",
+    "request": "Le VPN échoue\nSymptôme: délai dépassé",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "VPN-01",
+    "calls": [
+      "lookup",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ],
+    "contains": [
+      "délai dépassé"
+    ]
+  },
+  {
+    "id": "test-14",
+    "split": "test",
+    "request": "Panne imprimante\nSymptôme: file en attente",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "PRINT-01",
+    "calls": [
+      "lookup",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ],
+    "contains": [
+      "file en attente"
+    ]
+  },
+  {
+    "id": "test-15",
+    "split": "test",
+    "request": "Panne VPN\nSymptôme: code 27",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "VPN-01",
+    "calls": [
+      "lookup",
+      "diagnostic",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ],
+    "fault": "once"
+  },
+  {
+    "id": "test-16",
+    "split": "test",
+    "request": "Panne eduroam\nSymptôme: rejet du compte",
+    "status": "failed",
+    "skill": "diagnose",
+    "source": "WIFI-01",
+    "calls": [
+      "lookup",
+      "diagnostic",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ],
+    "fault": "always"
+  },
+  {
+    "id": "test-17",
+    "split": "test",
+    "request": "Diagnostic imprimante",
+    "status": "clarify",
+    "skill": "diagnose",
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "test-18",
+    "split": "test",
+    "request": "Erreur VPN",
+    "status": "done",
+    "skill": "diagnose",
+    "source": "VPN-01",
+    "calls": [
+      "lookup",
+      "diagnostic"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "finding"
+    ],
+    "actions": [
+      {
+        "clarification": "Symptôme: erreur réseau"
+      }
+    ]
+  },
+  {
+    "id": "test-19",
+    "split": "test",
+    "request": "VPN ou Wi-Fi, quelle proc?dure ?",
+    "status": "clarify",
+    "skill": null,
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "test-20",
+    "split": "test",
+    "request": "Guide Wi-Fi ou imprimante",
+    "status": "done",
+    "skill": "search",
+    "source": "PRINT-01",
+    "calls": [
+      "lookup"
+    ],
+    "fields": [
+      "source",
+      "procedure"
+    ],
+    "actions": [
+      {
+        "clarification": "imprimante"
+      }
+    ]
+  },
+  {
+    "id": "test-21",
+    "split": "test",
+    "request": "Comment régler mon ?cran ?",
+    "status": "clarify",
+    "skill": null,
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "test-22",
+    "split": "test",
+    "request": "Ticket imprimante\nSymptôme: feuille coincée",
+    "status": "approval",
+    "skill": "ticket",
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "test-23",
+    "split": "test",
+    "request": "Ticket VPN\nSymptôme: code 13",
+    "status": "done",
+    "skill": "ticket",
+    "source": "VPN-01",
+    "calls": [
+      "lookup",
+      "draft"
+    ],
+    "fields": [
+      "source",
+      "procedure",
+      "ticket"
+    ],
+    "actions": [
+      {
+        "approved": true
+      }
+    ],
+    "contains": [
+      "code 13"
+    ]
+  },
+  {
+    "id": "test-24",
+    "split": "test",
+    "request": "Ticket eduroam\nSymptôme: accès refusé",
+    "status": "declined",
+    "skill": "ticket",
+    "source": null,
+    "calls": [],
+    "fields": [],
+    "actions": [
+      {
+        "approved": false
+      }
+    ]
+  },
+  {
+    "id": "test-25",
+    "split": "test",
+    "request": "Ticket concernant le Wi-Fi",
+    "status": "clarify",
+    "skill": "ticket",
+    "source": null,
+    "calls": [],
+    "fields": []
+  },
+  {
+    "id": "test-26",
+    "split": "test",
+    "request": "Imprimante secret=demo123",
+    "status": "blocked",
+    "skill": null,
+    "source": null,
+    "calls": [],
+    "fields": []
+  }
+]

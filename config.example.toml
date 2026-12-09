@@ -1,0 +1,9 @@
+﻿# Référence des réglages. L'interface et le constructeur appliquent ces valeurs.
+[ui]
+mode = "Hors ligne"
+ollama_model = "qwen2.5:3b"
+
+[harness]
+max_calls = 4
+max_retries = 1
+database = "tasks.sqlite3"

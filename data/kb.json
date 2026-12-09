@@ -1,0 +1,5 @@
+﻿[
+ {"id":"WIFI-01","topic":"wifi","aliases":["wifi","wi-fi","eduroam"],"procedure":"Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."},
+ {"id":"VPN-01","topic":"vpn","aliases":["vpn","tunnel"],"procedure":"Vérifier la connexion internet, puis sélectionner le profil Campus-Sim dans le client VPN."},
+ {"id":"PRINT-01","topic":"printer","aliases":["imprimante","impression","printer"],"procedure":"Sélectionner la file Campus-Sim et vérifier que le document est au format PDF."}
+]
