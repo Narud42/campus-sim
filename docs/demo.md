@@ -12,14 +12,63 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Ouvrir l'adresse locale affichée dans le terminal, généralement `http://localhost:8501`. Garder ce terminal ouvert. L'installation initiale des dépendances peut nécessiter Internet. **Ollama est facultatif pour la démo hors ligne**. Sélectionner **Hors ligne** dans la barre latérale. Dans les exemples ci-dessous, « puis » désigne une deuxième ligne du même champ avant de cliquer **Démarrer**.
+Ouvrir l'adresse affichée dans le terminal, généralement `http://localhost:8501`. Garder le terminal ouvert. L'installation initiale peut nécessiter Internet. Dans la barre latérale **Routage**, sélectionner **Hors ligne**. La démo ci-dessous fonctionne sans Ollama.
 
-| Manipulation | Résultat attendu |
-| --- | --- |
-| Saisir `Guide eduroam` avec `none`. | La procédure affiche la source `WIFI-01`. La trace montre un appel `lookup`. |
-| Saisir `Panne VPN ou wifi` puis `Symptôme: code 27`. Choisir `once`, démarrer, répondre `VPN` et cliquer **Préciser**. | Une clarification, puis un timeout suivi d'une relance réussie. |
-| Saisir `Panne VPN` puis `Symptôme: code 27`. Choisir `always`. | Deux tentatives du diagnostic, puis statut `failed`. La procédure VPN reste visible. |
-| Saisir `Ticket imprimante` puis `Symptôme: feuille coincée`. Choisir `none`. Copier l'ID avant d'approuver. Recharger la page, coller l'ID dans **ID de la tâche à reprendre**, cliquer **Ouvrir** puis **Autoriser**. | L'approbation est toujours en attente après réouverture. Le brouillon apparaît ensuite. |
+À chaque nouveau scénario, **effacer le contenu du champ Demande**, coller le bloc indiqué et sélectionner la panne simulée avant de cliquer **Démarrer**. Le texte gris affiché dans un champ vide est un exemple. Les blocs contiennent uniquement le texte à coller. Les statuts techniques se lisent dans le dernier événement de **Trace d'exécution**.
+
+### 1. Retrouver la procédure Wi-Fi
+
+1. Dans **Demande**, coller :
+
+   ```text
+   Guide eduroam
+   ```
+
+2. Dans **Panne simulée du diagnostic**, choisir **none**. Cliquer **Démarrer**.
+3. Sous **Résultat validé.**, repérer `source: WIFI-01` et la procédure. Dans **Trace d'exécution**, chercher `skill: search`, puis l'appel `tool: lookup`. Le dernier statut est `done`.
+
+### 2. Préciser le VPN et récupérer après un timeout
+
+1. Remplacer le contenu de **Demande** par ces deux lignes :
+
+   ```text
+   Panne VPN ou wifi
+   Symptôme: code 27
+   ```
+
+2. Choisir **once**, puis cliquer **Démarrer**. Sous la zone de reprise, un nouveau champ intitulé **Précisez un seul équipement parmi Wi-Fi, VPN et imprimante.** apparaît.
+3. Taper uniquement `VPN` dans ce nouveau champ, puis cliquer **Préciser**. Cette action reprend la tâche en cours avec le même ID.
+4. Sous **Résultat validé.**, repérer `source: VPN-01` et le champ `finding` contenant `code 27`. Dans la trace, le premier `diagnostic` produit `tool_error` avec `attempt: 1`. Le deuxième produit `tool_result` et le dernier statut est `done`. Le timeout est simulé et s'observe directement dans la trace.
+
+### 3. Observer l'arrêt après deux tentatives
+
+1. Remplacer le contenu de **Demande** par :
+
+   ```text
+   Panne VPN
+   Symptôme: code 27
+   ```
+
+2. Choisir **always**, puis cliquer **Démarrer**.
+3. L'écran affiche **Exécution interrompue. Consultez la trace.** Le résultat partiel contient `VPN-01` et sa procédure. Dans la trace, repérer deux événements `tool_error` pour `diagnostic`, aux tentatives 1 et 2, puis le statut final `failed`. C'est l'arrêt attendu.
+
+### 4. Rouvrir et autoriser un brouillon de ticket
+
+1. Remplacer le contenu de **Demande** par :
+
+   ```text
+   Ticket imprimante
+   Symptôme: feuille coincée
+   ```
+
+2. Choisir **none**, puis cliquer **Démarrer**. Attendre la question **Autorisez-vous la création du brouillon local ?** et copier l'identifiant affiché sous la question. À ce stade, le dernier statut est `approval`.
+3. Recharger l'onglet du navigateur en gardant le serveur Streamlit ouvert. Coller l'identifiant dans **ID de la tâche à reprendre** et cliquer **Ouvrir**. La question d'approbation réapparaît.
+4. Cliquer **Autoriser**. Chercher `source: PRINT-01` et le champ `ticket` avec **feuille coincée**. La trace contient `lookup`, puis `draft`, et se termine par `done`.
+
+Si l'écran diffère, vérifier le mode **Hors ligne**, la valeur **none / once / always**, et le saut de ligne avant `Symptôme:`. Si une clarification apparaît, utiliser le champ et le bouton **Préciser** sous la zone de reprise.
+
+### Reproduire les chiffres du notebook
+
 
 Dans un **deuxième** terminal PowerShell, depuis le même dossier, reproduire l'évaluation et les tests.
 

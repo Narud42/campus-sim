@@ -1,4 +1,4 @@
-﻿# Prompt de reprise autonome
+# Prompt de reprise autonome
 
 Tu reprends le projet académique Campus-Sim, sujet 1 « Domain Specific Agent Harness », pour une équipe de quatre étudiants. Travaille en français dans le dossier du projet. Maintiens chaque livrable au fil des changements. Le PDF GenAI_Project_Proposals.pdf, pages 1 à 3, fixe le contrat.
 
@@ -22,4 +22,4 @@ data/scenarios.json contient 6 cas dev et 20 test. evaluate.py compare le harnai
 
 ## État de livraison et reprise
 
-Consulte README.md pour la carte des fichiers. Le rapport, le guide utilisateur, le script vidéo et la soutenance sont sous docs/. Préserver les données de test d'origine lorsque tu modifies les règles et distinguer tout nouveau lot réellement tenu à l'écart. Relancer tests et évaluation après chaque changement, intégrer les écarts dans rapport et slides, puis mettre ce prompt à jour. La mesure Ollama reste à produire et les contributions nominatives à compléter par les étudiants. Ne fabrique ni résultat, ni contribution, ni vidéo. La version finale gelée doit être créée après la validation de groupe. À la reprise, vérifie les fichiers réels et explique tout écart entre eux et ce prompt.
+Consulte README.md pour la carte des fichiers. Le rapport, le guide utilisateur, le script vidéo et la soutenance sont sous docs/. Préserver les données de test d'origine lorsque tu modifies les règles et distinguer tout nouveau lot réellement tenu à l'écart. Relancer tests et évaluation après chaque changement, intégrer les écarts dans rapport et slides, puis mettre ce prompt à jour. Les quatre parcours de docs/demo.md ont été rejoués avec Streamlit AppTest en mode hors ligne, avec une nouvelle session pour vérifier la réouverture SQLite du ticket. La mesure Ollama reste à produire et les contributions nominatives à compléter par les étudiants. Ne fabrique ni résultat, ni contribution, ni vidéo. La version finale gelée doit être créée après la validation de groupe. À la reprise, vérifie les fichiers réels et explique tout écart entre eux et ce prompt.
