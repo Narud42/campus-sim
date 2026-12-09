@@ -4,7 +4,12 @@ import re
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
+
+from langchain_core.tools import tool
+
+from support_agent import run_support
 
 KB = json.loads((Path(__file__).parent / "data/kb.json").read_text(encoding="utf-8-sig"))
 TOPICS = {entry["topic"]: entry for entry in KB}
@@ -52,10 +57,11 @@ def replay_route(ctx):
 
 
 class Harness:
-    def __init__(self, path="tasks.sqlite3", route=replay_route, max_calls=4, max_retries=1):
+    def __init__(self, path="tasks.sqlite3", route=replay_route, max_calls=4, max_retries=1, *, model=None):
         if max_calls < 1 or max_retries < 0:
             raise ValueError("Limites invalides")
         self.path, self.route = path, route
+        self.model = model
         self.max_calls, self.max_retries = max_calls, max_retries
         with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
@@ -88,6 +94,8 @@ class Harness:
                 state = {"id": uuid4().hex, "request": request.strip(), "trace": [],
                          "approved": None, "fault": fault, "result": {},
                          "limits": {"calls": self.max_calls, "retries": self.max_retries}}
+                if self.model:
+                    state["model"] = self.model
             state["status"], state["message"] = self.advance(state)
             state["trace"].append({"event": "state", "status": state["status"]})
             db.execute("INSERT OR REPLACE INTO tasks VALUES (?, ?)", (state["id"], json.dumps(state)))
@@ -95,7 +103,6 @@ class Harness:
 
     def advance(self, state):
         request = state["request"]
-        trace = state["trace"]
         if len(request) > 800 or re.search(r"\b(password|mot de passe|token|secret)\s*[:=]", request, re.I):
             state["request"] = ""
             state.pop("clarification", None)
@@ -114,29 +121,74 @@ class Harness:
         topics = match_topics(clarification) or match_topics(subject)
         if len(topics) != 1:
             return "clarify", "Précisez un seul équipement parmi Wi-Fi, VPN et imprimante."
-        topic = topics[0]
+        symptom = symptoms[-1].group(1).strip() if symptoms else ""
         try:
-            if "skill" not in state:
-                skill = self.route(context(request, trace, state["limits"]["calls"]))
-                if not isinstance(skill, str) or skill not in SKILLS:
-                    raise ValueError("Compétence invalide")
-                state["skill"] = skill
-                trace.append({"event": "route", "skill": skill, "topic": topic})
-            skill = state["skill"]
-            symptom = symptoms[-1].group(1).strip() if symptoms else ""
-            if skill in {"ticket", "diagnose"} and not symptom:
-                return "clarify", "Ajoutez une ligne « Symptôme : … »."
-            if skill == "ticket" and state["approved"] is None:
-                return "approval", "Autorisez-vous la création du brouillon local ?"
-            arguments = {"lookup": {"topic": topic}, "diagnostic": {
-                "topic": topic, "symptom": symptom, "fault": state["fault"]},
-                "draft": {"topic": topic, "symptom": symptom}}
-            for tool in SKILLS[skill]:
-                state["result"].update(self.call(state, tool, arguments[tool]))
-            return "done", "Résultat validé."
+            return self.execute_workflow(state, topics[0], symptom)
         except (ValueError, RuntimeError, TimeoutError, OSError) as exc:
-            trace.append({"event": "error", "kind": type(exc).__name__})
+            state["trace"].append({"event": "error", "kind": type(exc).__name__})
             return "failed", "Exécution interrompue. Consultez la trace."
+
+    def execute_workflow(self, state, topic, symptom):
+        arguments = {
+            "lookup": {"topic": topic},
+            "diagnostic": {"topic": topic, "symptom": symptom, "fault": state["fault"]},
+            "draft": {"topic": topic, "symptom": symptom},
+        }
+        completed = []
+
+        def pending_status():
+            intent = state.get("skill")
+            if intent in {"ticket", "diagnose"} and not symptom:
+                return "clarify", "Ajoutez une ligne « Symptôme : … »."
+            if intent == "ticket" and state["approved"] is None:
+                return "approval", "Autorisez-vous la création du brouillon local ?"
+            return None
+
+        def remaining_tools():
+            if "skill" not in state:
+                return ("select_intent",)
+            if pending_status():
+                return ()
+            return SKILLS[state["skill"]][len(completed):]
+
+        def execute(name):
+            result = self.call(state, name, arguments[name])
+            state["result"].update(result)
+            completed.append(name)
+            return result
+
+        @tool
+        def select_intent(intent: Literal["search", "diagnose", "ticket"]) -> str:
+            """Sélectionner une intention parmi search, diagnose et ticket."""
+            state["skill"] = intent
+            state["trace"].append({"event": "route", "skill": intent, "topic": topic})
+            return intent
+
+        @tool("lookup")
+        def lookup_tool() -> dict:
+            """Récupérer la fiche de procédure de l'équipement validé."""
+            return execute("lookup")
+
+        @tool("diagnostic")
+        def diagnostic_tool() -> dict:
+            """Effectuer le diagnostic simulé avec le symptôme validé."""
+            return execute("diagnostic")
+
+        @tool("draft")
+        def draft_tool() -> dict:
+            """Produire le brouillon local de ticket après approbation."""
+            return execute("draft")
+
+        def choose_intent():
+            return self.route(context(state["request"], state["trace"], state["limits"]["calls"]))
+
+        agent_input = {"demande": state["request"], "équipement": topic}
+        if clarification := state.get("clarification"):
+            agent_input["demande"] = state["request"].removesuffix("\n" + clarification)
+            agent_input["précision"] = clarification
+        run_support(agent_input, state.get("model"), choose_intent,
+                    [select_intent, lookup_tool, diagnostic_tool, draft_tool], remaining_tools)
+        return pending_status() or ("done", "Résultat validé.")
 
     def call(self, state, name, args):
         fn, inputs, outputs = TOOLS[name]

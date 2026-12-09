@@ -1,7 +1,7 @@
 ﻿# Référence des réglages. L'interface et le constructeur appliquent ces valeurs.
 [ui]
 mode = "Hors ligne"
-ollama_model = "qwen2.5:3b"
+ollama_model = "qwen3:4b-instruct"
 
 [harness]
 max_calls = 4

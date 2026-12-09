@@ -1,14 +1,15 @@
 ﻿import streamlit as st
 
-from harness import Harness, replay_route
-from ollama_router import OllamaRouter
+from harness import Harness
+from support_agent import DEFAULT_OLLAMA_MODEL
 
 st.set_page_config(page_title="Campus-Sim", page_icon="🛠️")
 st.title("Support Campus-Sim")
-mode = st.sidebar.radio("Routage", ["Hors ligne", "Ollama"])
-model = st.sidebar.text_input("Modèle Ollama", "qwen2.5:3b") if mode == "Ollama" else ""
-route = OllamaRouter(model) if mode == "Ollama" else replay_route
-app = Harness(route=route)
+mode = st.sidebar.radio("Exécution", ["Hors ligne", "Ollama"])
+model = None
+if mode == "Ollama":
+    model = st.sidebar.text_input("Modèle Ollama", DEFAULT_OLLAMA_MODEL).strip() or DEFAULT_OLLAMA_MODEL
+app = Harness(model=model)
 with st.form("new"):
     request = st.text_area("Demande", placeholder="Panne Wi-Fi\nSymptôme: erreur de connexion")
     fault = st.selectbox("Panne simulée du diagnostic", ["none", "once", "always"])

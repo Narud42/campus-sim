@@ -1,6 +1,11 @@
-﻿import tempfile
+﻿import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from httpx import MockTransport, Response
+from langchain_ollama import ChatOllama
 
 from harness import Harness
 
@@ -42,6 +47,41 @@ class HarnessTests(unittest.TestCase):
         blocked = self.harness.run(task_id=task["id"], clarification="secret=fictif")
         self.assertEqual(blocked["status"], "blocked")
         self.assertNotIn("fictif", str(self.harness.get(task["id"])))
+
+    def test_ollama_receives_skill_and_resumes_with_the_saved_model(self):
+        steps = iter([
+            (["select_intent"], {"intent": "ticket"}),
+            (["lookup"], {}),
+            (["draft"], {}),
+        ])
+
+        def answer(request):
+            payload = json.loads(request.content)
+            names, arguments = next(steps)
+            self.assertEqual(request.url.path, "/api/chat")
+            self.assertEqual(payload["model"], "test-model")
+            self.assertEqual([tool["function"]["name"] for tool in payload["tools"]], names)
+            self.assertTrue(any('<skill name="campus-support"' in message.get("content", "")
+                                for message in payload["messages"]))
+            reply = {"model": payload["model"], "done": True, "message": {
+                "role": "assistant", "content": "", "tool_calls": [
+                    {"function": {"name": names[0], "arguments": arguments}},
+                ],
+            }}
+            return Response(200, text=json.dumps(reply) + "\n")
+
+        def local_model(**kwargs):
+            return ChatOllama(**kwargs, sync_client_kwargs={"transport": MockTransport(answer)})
+
+        with patch("support_agent.ChatOllama", side_effect=local_model):
+            task = Harness(self.path, model="test-model").run("Ticket VPN\nSymptôme: code 42")
+            self.assertEqual(task["status"], "approval")
+            self.assertEqual(task["result"], {})
+            complete = self.harness.run(task_id=task["id"], approved=True)
+
+        self.assertEqual(complete["status"], "done")
+        self.assertEqual(complete["result"]["ticket"], "Brouillon Campus-Sim | vpn | code 42")
+        self.assertIsNone(next(steps, None))
 
 
 if __name__ == "__main__":

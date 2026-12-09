@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent
 
 
 def baseline(case, route):
-    """Fixed corpus pipeline with the same router and a single lookup."""
+    """Fixed corpus pipeline with an intent classifier and a single lookup."""
     request = case["request"]
     topic = next((topic for topic, doc in TOPICS.items()
                   if any(alias in request.casefold() for alias in doc["aliases"])), None)
@@ -54,7 +54,7 @@ def evaluate(split="test", model=None):
     route = OllamaRouter(model) if model else replay_route
     runs = []
     with tempfile.TemporaryDirectory() as workdir:
-        app = Harness(Path(workdir) / "eval.sqlite3", route=route)
+        app = Harness(Path(workdir) / "eval.sqlite3", model=model)
         for case in cases:
             if case["split"] != split:
                 continue

@@ -2,7 +2,7 @@
 
 Campus-Sim reçoit une demande d'assistance portant sur le Wi-Fi, le VPN ou une imprimante du campus fictif. La personne peut demander une procédure existante, signaler un problème ou demander un brouillon de ticket. Pour reproduire un diagnostic, saisir « Panne VPN », puis sur une deuxième ligne « Symptôme: code 27 ».
 
-Le harnais est le code qui gouverne l'exécution autour du routeur. Il attribue l'identifiant de tâche, détecte l'équipement et traite les ambiguïtés. Il fixe les outils autorisés pour chaque compétence, vérifie les valeurs échangées et respecte le budget. Ollama donne uniquement le nom de la compétence. En hors ligne, une fonction de règles produit ce même type de décision. Les procédures proviennent des trois fiches de data/kb.json.
+Le workflow Python attribue l'identifiant de tâche, détecte l'équipement et traite les ambiguïtés. Deep Agents charge le skill `campus-support` et appelle les outils autorisés. En mode Ollama, le modèle choisit l'intention et appelle les outils. En mode hors ligne, un modèle déterministe rejoue les parcours dans le même graphe. Le workflow valide les appels et tient le budget. Les procédures proviennent des trois fiches de `data/kb.json`.
 
 ## Ce qui se passe à l'écran
 
@@ -13,9 +13,9 @@ Le harnais est le code qui gouverne l'exécution autour du routeur. Il attribue 
 
 ## Lecture du code et des preuves
 
-Commencer dans app.py pour suivre les actions Streamlit, puis dans Harness.run et Harness.advance pour voir les transitions. Les registres SKILLS et TOOLS définissent les actions disponibles. Harness.call valide et trace un appel. ollama_router.py constitue l'adaptateur local. evaluate.py exécute les deux configurations et compare les sorties à data/scenarios.json. Le notebook affiche les preuves et permet de refaire le calcul.
+Commencer dans `app.py` pour suivre les actions Streamlit, puis dans `Harness.run` et `Harness.advance` pour voir les transitions. `support_agent.py` configure Deep Agents et `skills/campus-support/SKILL.md` décrit les parcours. `Harness.call` valide et trace un appel. `evaluate.py` compare les sorties du harnais et du pipeline fixe aux annotations de `data/scenarios.json`. Le notebook affiche les preuves et permet de refaire le calcul.
 
-Les résultats hors ligne sont de 20 succès sur 20 pour le harnais et de 6 sur 20 pour le pipeline fixe. Une panne durable peut être un succès d'évaluation si le système s'arrête exactement comme attendu. Les trois erreurs du harnais sont des timeouts injectés dans deux scénarios. Le pipeline fixe s'arrête après sa recherche documentaire et n'atteint pas le diagnostic. Ces observations illustrent les comportements sur un jeu synthétique. Le modèle Ollama, l'utilisation en conditions réelles et la portée des conclusions doivent être vérifiés séparément.
+Sur le jeu de test synthétique, le harnais a réussi 20 scénarios sur 20 en mode hors ligne et lors du dernier essai avec `qwen3:4b-instruct`. Le pipeline fixe en a réussi 6 sur 20 dans chaque mode. Une panne durable peut être un succès d'évaluation si le système s'arrête exactement comme attendu. Les trois erreurs du harnais sont des timeouts injectés dans deux scénarios. Le pipeline fixe s'arrête après sa recherche documentaire.
 
 ## Maintien des livrables
 

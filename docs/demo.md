@@ -12,7 +12,7 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Ouvrir l'adresse affichée dans le terminal, généralement `http://localhost:8501`. Garder le terminal ouvert. L'installation initiale peut nécessiter Internet. Dans la barre latérale **Routage**, sélectionner **Hors ligne**. La démo ci-dessous fonctionne sans Ollama.
+Ouvrir l'adresse affichée dans le terminal, généralement `http://localhost:8501`. Garder le terminal ouvert. L'installation initiale peut nécessiter Internet. Dans la barre latérale **Exécution**, sélectionner **Hors ligne**. La démo ci-dessous utilise le modèle déterministe de Deep Agents.
 
 À chaque nouveau scénario, **effacer le contenu du champ Demande**, coller le bloc indiqué et sélectionner la panne simulée avant de cliquer **Démarrer**. Le texte gris affiché dans un champ vide est un exemple. Les blocs contiennent uniquement le texte à coller. Les statuts techniques se lisent dans le dernier événement de **Trace d'exécution**.
 
@@ -85,12 +85,12 @@ Attendu sur les 20 cas de test en mode hors ligne : 20 succès pour le harnais, 
 Installer Ollama pour Windows, lancer l'application Ollama, puis exécuter ces commandes dans le terminal.
 
 ```powershell
-ollama pull qwen2.5:3b
+ollama pull qwen3:4b-instruct
 ollama list
-.\.venv\Scripts\python.exe evaluate.py --model qwen2.5:3b --output evidence/test-ollama.json
+.\.venv\Scripts\python.exe evaluate.py --model qwen3:4b-instruct --output evidence/test-ollama.json
 ```
 
-Dans Streamlit, sélectionner **Ollama** puis laisser `qwen2.5:3b` dans le champ du modèle. La comparaison Ollama écrit dans un fichier distinct. Ses résultats restent à mesurer et peuvent différer du mode hors ligne.
+Dans Streamlit, sélectionner **Ollama** puis laisser `qwen3:4b-instruct` dans le champ du modèle. La comparaison Ollama écrit dans un fichier distinct.
 
 
 | Temps | Écran | Narration prête à lire |
@@ -101,6 +101,6 @@ Dans Streamlit, sélectionner **Ollama** puis laisser `qwen2.5:3b` dans le champ
 | 2:25–3:20 | Relancer « Panne VPN » avec « Symptôme: code 27 » et choisir always. Examiner les deux tentatives. | « Quand la panne persiste, le système utilise sa seule relance puis passe à l'état d'échec. La procédure déjà récupérée reste visible. On peut distinguer ce qui a fonctionné et la cause de l'arrêt dans les événements. » |
 | 3:20–4:20 | Lancer « Ticket imprimante » puis « Symptôme: feuille coincée ». Choisir none. Copier l'ID, recharger l'onglet, rouvrir la tâche, puis cliquer Autoriser. | « Ici, le workflow se met en pause avant de générer le brouillon. L'identifiant permet de retrouver la tâche ouverte depuis SQLite. Après validation, l'outil prépare un ticket local et la trace enregistre le résultat. » |
 | 4:20–5:45 | Montrer le notebook, le récapitulatif test et un résultat brut. | « Le jeu comporte six cas de développement et vingt cas de test. Hors ligne, le pipeline fixe réussit six cas et le harnais vingt. Le harnais déclenche des diagnostics et rencontre les trois timeouts injectés. Un échec contrôlé peut être un scénario réussi quand l'arrêt et l'information partielle étaient attendus. » |
-| 5:45–6:35 | Revenir aux slides de limites et de conclusion. | « L'expérience porte sur des demandes synthétiques et un corpus fixe. Elle mesure les transitions, les outils et la reprise. La prochaine mesure consiste à remplacer le routeur hors ligne par Ollama et à répliquer l'évaluation sur d'autres formulations. » |
+| 5:45–6:35 | Revenir aux slides de limites et de conclusion. | « L'expérience porte sur des demandes synthétiques et un corpus fixe. Le dernier essai avec Ollama a retrouvé les résultats hors ligne sur ce corpus. Un lot indépendant permettrait de vérifier le comportement sur d'autres formulations. » |
 
 Avant de publier la vidéo, vérifier que les traces sont lisibles, que les quatre voix participent, que le minutage final reste entre cinq et huit minutes et que les chiffres correspondent à la version des preuves filmée.
