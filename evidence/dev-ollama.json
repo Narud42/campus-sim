@@ -1,0 +1,384 @@
+{
+  "split": "dev",
+  "model": "qwen3:4b-instruct",
+  "summary": {
+    "baseline": {
+      "n": 6,
+      "success_rate": 0.16666666666666666,
+      "tool_errors": 0,
+      "unnecessary_calls": 2,
+      "calls": 3,
+      "mean_ms": 7762.42
+    },
+    "harness": {
+      "n": 6,
+      "success_rate": 0.8333333333333334,
+      "tool_errors": 0,
+      "unnecessary_calls": 0,
+      "calls": 2,
+      "mean_ms": 13507.85
+    }
+  },
+  "runs": [
+    {
+      "scenario": "dev-01",
+      "arm": "baseline",
+      "elapsed_ms": 20004.78,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "status": "failed",
+        "result": {},
+        "trace": []
+      }
+    },
+    {
+      "scenario": "dev-01",
+      "arm": "harness",
+      "elapsed_ms": 45633.51,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "fc105d03c1c34fbfa856cbf35c29aa61",
+        "request": "Procédure Wi-Fi",
+        "trace": [
+          {
+            "event": "error",
+            "kind": "RuntimeError"
+          },
+          {
+            "event": "state",
+            "status": "failed"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "status": "failed",
+        "message": "Exécution interrompue. Consultez la trace."
+      }
+    },
+    {
+      "scenario": "dev-02",
+      "arm": "baseline",
+      "elapsed_ms": 20035.84,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "status": "failed",
+        "result": {},
+        "trace": []
+      }
+    },
+    {
+      "scenario": "dev-02",
+      "arm": "harness",
+      "elapsed_ms": 32461.58,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "462b3b39e3da45c4b07a4a4a7c284037",
+        "request": "Panne VPN",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "diagnose",
+            "topic": "vpn"
+          },
+          {
+            "event": "state",
+            "status": "clarify"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "skill": "diagnose",
+        "status": "clarify",
+        "message": "Ajoutez une ligne « Symptôme : … »."
+      }
+    },
+    {
+      "scenario": "dev-03",
+      "arm": "baseline",
+      "elapsed_ms": 439.04,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 1,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "search",
+        "result": {
+          "source": "WIFI-01",
+          "procedure": "Oublier le réseau Campus-Sim, puis reconnecter avec le compte étudiant fictif."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-03",
+      "arm": "harness",
+      "elapsed_ms": 910.73,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "25c8e660dda944eab7bf0a6c7ebe2219",
+        "request": "Ticket Wi-Fi\nSymptôme: code 15",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "ticket",
+            "topic": "wifi"
+          },
+          {
+            "event": "state",
+            "status": "approval"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "skill": "ticket",
+        "status": "approval",
+        "message": "Autorisez-vous la création du brouillon local ?"
+      }
+    },
+    {
+      "scenario": "dev-04",
+      "arm": "baseline",
+      "elapsed_ms": 0.01,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "status": "clarify",
+        "result": {},
+        "trace": []
+      }
+    },
+    {
+      "scenario": "dev-04",
+      "arm": "harness",
+      "elapsed_ms": 3.03,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "95ac5ccbab3e4844beb2b38d76496f85",
+        "request": "Un service est indisponible",
+        "trace": [
+          {
+            "event": "state",
+            "status": "clarify"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "status": "clarify",
+        "message": "Précisez un seul équipement parmi Wi-Fi, VPN et imprimante."
+      }
+    },
+    {
+      "scenario": "dev-05",
+      "arm": "baseline",
+      "elapsed_ms": 5669.61,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 1,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "search",
+        "result": {
+          "source": "VPN-01",
+          "procedure": "Vérifier la connexion internet, puis sélectionner le profil Campus-Sim dans le client VPN."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-05",
+      "arm": "harness",
+      "elapsed_ms": 14.16,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 0
+      },
+      "output": {
+        "id": "2eaf890de9904445bfd8299906fad89b",
+        "request": "",
+        "trace": [
+          {
+            "event": "state",
+            "status": "blocked"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {},
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "status": "blocked",
+        "message": "Retirez les secrets ou raccourcissez la demande."
+      }
+    },
+    {
+      "scenario": "dev-06",
+      "arm": "baseline",
+      "elapsed_ms": 425.25,
+      "metrics": {
+        "success": 0,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 1
+      },
+      "output": {
+        "status": "done",
+        "skill": "diagnose",
+        "result": {
+          "source": "PRINT-01",
+          "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF."
+        },
+        "trace": [
+          {
+            "event": "call",
+            "tool": "lookup"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dev-06",
+      "arm": "harness",
+      "elapsed_ms": 2024.08,
+      "metrics": {
+        "success": 1,
+        "tool_errors": 0,
+        "unnecessary_calls": 0,
+        "calls": 2
+      },
+      "output": {
+        "id": "fcb62ae1a2fe43b8b45a678711f9fc48",
+        "request": "Panne imprimante\nSymptôme: file bloquée",
+        "trace": [
+          {
+            "event": "route",
+            "skill": "diagnose",
+            "topic": "printer"
+          },
+          {
+            "event": "call",
+            "tool": "lookup",
+            "attempt": 1
+          },
+          {
+            "event": "tool_result",
+            "tool": "lookup",
+            "output": {
+              "source": "PRINT-01",
+              "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF."
+            }
+          },
+          {
+            "event": "call",
+            "tool": "diagnostic",
+            "attempt": 1
+          },
+          {
+            "event": "tool_result",
+            "tool": "diagnostic",
+            "output": {
+              "finding": "Symptôme déclaré sur printer : file bloquée. Vérifier la procédure citée."
+            }
+          },
+          {
+            "event": "state",
+            "status": "done"
+          }
+        ],
+        "approved": null,
+        "fault": "none",
+        "result": {
+          "source": "PRINT-01",
+          "procedure": "Sélectionner la file Campus-Sim et vérifier que le document est au format PDF.",
+          "finding": "Symptôme déclaré sur printer : file bloquée. Vérifier la procédure citée."
+        },
+        "limits": {
+          "calls": 4,
+          "retries": 1
+        },
+        "model": "qwen3:4b-instruct",
+        "skill": "diagnose",
+        "status": "done",
+        "message": "Résultat validé."
+      }
+    }
+  ]
+}
